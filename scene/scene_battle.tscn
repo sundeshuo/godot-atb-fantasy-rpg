@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bvnf2raqi3v41"]
+
+[ext_resource type="Script" uid="uid://dw6ywbh14o0s0" path="res://scene/scene_battle.gd" id="1_bchmh"]
+[ext_resource type="PackedScene" uid="uid://dixjqcte3h00x" path="res://scene/ui/battle/action_menu.tscn" id="2_sm5yp"]
+[ext_resource type="PackedScene" uid="uid://dytp20hph55tl" path="res://scene/ui/battle/skill_select_menu.tscn" id="3_2u2e4"]
+[ext_resource type="PackedScene" uid="uid://b3kx6r5a7lfil" path="res://scene/ui/battle/target_selection_menu.tscn" id="4_yc3be"]
+[ext_resource type="Script" uid="uid://cro38v54dnjw0" path="res://scr/core/battle_hsm/atb/state_machines.gd" id="7_4gpmn"]
+[ext_resource type="Script" uid="uid://dg5rwnujqp1s2" path="res://scr/core/battle_hsm/atb/start_state.gd" id="8_6fp7q"]
+[ext_resource type="Script" uid="uid://c6rc26foxj4xa" path="res://scr/core/BattleManager.gd" id="8_dvioq"]
+[ext_resource type="Script" uid="uid://cyakbenlqokw5" path="res://scr/core/battle_state_manager.gd" id="9_de817"]
+
+[node name="BattleScene" type="Node2D" unique_id=765071337]
+script = ExtResource("1_bchmh")
+
+[node name="BattleUI" type="CanvasLayer" parent="." unique_id=1482159896]
+layer = 128
+
+[node name="ActionMenu" parent="BattleUI" unique_id=1111191140 instance=ExtResource("2_sm5yp")]
+offset_top = 576.0
+offset_bottom = 576.0
+
+[node name="SkillSelectMenu" parent="BattleUI" unique_id=1783574880 instance=ExtResource("3_2u2e4")]
+visible = false
+
+[node name="TargetSelectionMenu" parent="BattleUI" unique_id=1274855497 instance=ExtResource("4_yc3be")]
+visible = false
+
+[node name="InfoLabel" type="RichTextLabel" parent="BattleUI" unique_id=22156111]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -189.0
+offset_right = 505.0
+grow_vertical = 0
+bbcode_enabled = true
+
+[node name="Background" type="ColorRect" parent="." unique_id=1563098515]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.12549, 0.12549, 0.12549, 1)
+
+[node name="BattleAreaRect" type="ColorRect" parent="." unique_id=393336474]
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 1102.0
+offset_bottom = 450.0
+color = Color(0.14902, 0.137255, 0.188235, 1)
+
+[node name="PlayerArea" type="Node2D" parent="." unique_id=139519898]
+position = Vector2(992, 312)
+
+[node name="EnemyArea" type="Node2D" parent="." unique_id=568370529]
+position = Vector2(224, 304)
+
+[node name="BattleManager" type="Node" parent="." unique_id=1706451580]
+script = ExtResource("8_dvioq")
+metadata/_custom_type_script = "uid://c6rc26foxj4xa"
+
+[node name="BattleStateManager" type="Node" parent="BattleManager" unique_id=111005444]
+script = ExtResource("9_de817")
+
+[node name="atb_hsm" type="LimboHSM" parent="BattleManager" unique_id=53492287]
+script = ExtResource("7_4gpmn")
+
+[node name="idle_state" type="LimboState" parent="BattleManager/atb_hsm" unique_id=698152141]
+
+[node name="start_state" type="LimboState" parent="BattleManager/atb_hsm" unique_id=241290878]
+script = ExtResource("8_6fp7q")
+
+[node name="turn_state" type="LimboState" parent="BattleManager/atb_hsm" unique_id=1229681803]
+
+[node name="action_state" type="LimboState" parent="BattleManager/atb_hsm" unique_id=527799628]

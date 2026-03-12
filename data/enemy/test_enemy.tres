@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BattlerData" format=3 uid="uid://du5gn70iv8g2u"]
+
+[ext_resource type="Script" uid="uid://w6mq5we157gr" path="res://scr/core/attribute/AttributeModifier.gd" id="1_3a0jf"]
+[ext_resource type="Script" uid="uid://cqhfo28dektog" path="res://scr/resource/battler_data.gd" id="2_1aiao"]
+[ext_resource type="Script" uid="uid://rqxtm33t8dd6" path="res://scr/resource/skill_data.gd" id="3_py70e"]
+
+[resource]
+script = ExtResource("2_1aiao")
+nickname = "哥布林"
+metadata/_custom_type_script = "uid://cqhfo28dektog"

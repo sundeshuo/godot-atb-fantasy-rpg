@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://b3kx6r5a7lfil"]
+
+[ext_resource type="Script" uid="uid://bdf806cyyqru3" path="res://scene/ui/battle/target_selection_menu.gd" id="1_3u530"]
+
+[node name="TargetSelectionMenu" type="Control" unique_id=1274855497]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3u530")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=844203775]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -125.0
+offset_right = 150.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1273988498]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1205783022]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "选择目标"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=652501290]
+layout_mode = 2
+
+[node name="TargetList" type="ItemList" parent="PanelContainer/VBoxContainer" unique_id=1107530901]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+auto_height = true
+
+[node name="HSeparator3" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=1991558292]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1037207675]
+layout_mode = 2
+alignment = 1
+
+[node name="SelectButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=452034741]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "选择"
+
+[node name="CancelButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1091679672]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "返回"

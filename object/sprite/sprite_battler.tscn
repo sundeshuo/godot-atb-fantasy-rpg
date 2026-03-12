@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://nprvcq4i0c5w"]
+
+[ext_resource type="Script" uid="uid://rmuasniv1cwh" path="res://object/sprite/sprite_battler.gd" id="1_nrjjv"]
+[ext_resource type="Texture2D" uid="uid://bniocerb5qsvh" path="res://assets/img/sv_actor/wait.png" id="2_xcffe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwkw8"]
+atlas = ExtResource("2_xcffe")
+
+[node name="sprite_battler" type="Node2D" unique_id=782779171]
+script = ExtResource("1_nrjjv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=511315178]
+position = Vector2(0, -45)
+texture = SubResource("AtlasTexture_qwkw8")
+hframes = 4
+
+[node name="ui" type="VBoxContainer" parent="." unique_id=221654355]
+offset_left = -64.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 48.0
+
+[node name="hp_bar" type="ProgressBar" parent="ui" unique_id=1493035807]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 2
+size_flags_vertical = 3
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="hp_label" type="Label" parent="ui/hp_bar" unique_id=1244349844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "hp 100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mp_bar" type="ProgressBar" parent="ui" unique_id=1109763603]
+self_modulate = Color(0, 0, 1, 1)
+layout_mode = 2
+size_flags_vertical = 3
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="mp_label" type="Label" parent="ui/mp_bar" unique_id=353352902]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "hp"
+horizontal_alignment = 1
+
+[node name="nickname_label" type="Label" parent="." unique_id=170892283]
+offset_left = -64.0
+offset_top = -144.0
+offset_right = 64.0
+offset_bottom = -114.0
+text = "名字几个字"
+horizontal_alignment = 1
+vertical_alignment = 1
