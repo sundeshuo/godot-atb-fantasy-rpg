@@ -8,9 +8,11 @@ var forces: Forces = Forces.FRIEND
 ## 常规属性
 var nickname: String
 
-## 生存属性
-var _hp: int
-var _mp: int
+## 属性
+var _hp: int = 0
+var _mp: int = 0
+## 行动值
+var _action_value: float = 0.0
 ## 运行时角色实际持有的AttributeSet实例
 var _attribute_set: AttributeSet = null		
 ## 状态字典, Key: status_id (StringName), Value: SkillStatusData (运行时实例)
@@ -34,7 +36,7 @@ signal hp_changed(old_value: int, new_value: int)
 ## mp改变
 signal mp_changed(old_value: int, new_value: int)
 
-#region --- 属性getter ---
+#region ----- 属性getter -----
 
 var mhp:
 	get:
@@ -47,6 +49,18 @@ var mmp:
 		return get_attribute_value(&"MMP")
 	set(value):
 		printerr("cant set mmp")
+
+var hp:
+	get:
+		return _hp
+	set(value):
+		printerr("cant set hp")
+
+var mp:
+	get:
+		return _mp
+	set(value):
+		printerr("cant set mp")
 
 var atk:
 	get:
@@ -66,35 +80,42 @@ var speed:
 	set(value):
 		printerr("cant set speed")
 
-var hp:
+var action_value:
 	get:
-		return _hp
+		return _action_value
 	set(value):
-		printerr("cant set hp")
-
-var mp:
-	get:
-		return _mp
-	set(value):
-		printerr("cant set mp")
+		printerr("cant set action_value")
 
 #endregion
 
+#region ----- 常规部分 -----
 func _init():
-	_hp = 0
-	_mp = 0
 	_attribute_set = AttributeSet.new()
+	_hp = mhp
+	_mp = mmp
 	
 func setup(battler_data: BattlerData) -> void:
 	# TODO: 从battler_data中获取数据
 	nickname = battler_data.nickname
 	_skills = battler_data.skills
+	for t in battler_data.traits:
+		add_attribute_modifier(t.attribute_name, t)
 
+## 标记为角色
 func set_actor() -> void:
 	forces = Forces.FRIEND
-	
+
+## 标记为敌人
 func set_enemy() -> void:
 	forces = Forces.HOSTILE
+
+## 是否是角色
+func is_actor() -> bool:
+	return forces == Forces.FRIEND
+
+## 是否是敌人
+func is_enemy() -> bool:
+	return forces == Forces.HOSTILE
 
 ## 获取属性基础值
 func get_attribute_base_value(attribute_name: StringName) -> float:
@@ -137,6 +158,18 @@ func gain_mp(value: int) -> void:
 	var old_value: int = _mp
 	_mp = clamp((_mp + value), 0, mmp)
 	mp_changed.emit(old_value, _mp)
+#endregion
+
+#region ----- 战斗相关 -----
+
+func compute_action_value(distance: float = 10000.0) -> void:
+	_action_value = distance / speed
+
+
+func gain_action_value(value: float) -> void:
+	_action_value += value
+
+#endregion
 
 #region --- 技能管理 ---
 

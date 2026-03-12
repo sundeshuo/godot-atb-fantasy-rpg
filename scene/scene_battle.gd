@@ -13,7 +13,7 @@ var current_selected_skill : SkillData
 var sprite = preload("res://object/sprite/sprite_battler.tscn")
 
 func _ready() -> void:
-	battle_manager.turn_changed.connect(_on_turn_changed)
+	battle_manager.player_inputed.connect(_on_player_inputed)
 	battle_manager.battle_ended.connect(_on_battle_ended)
 	battle_manager.battle_info_logged.connect(_on_battle_info_logged)
 	# 连接技能选择菜单信号
@@ -25,14 +25,14 @@ func _ready() -> void:
 	#target_selection_menu.target_selection_cancelled.connect(_on_target_selection_cancelled)
 	#target_selection_menu.hide()
 	# 连接行动菜单信号
-#	action_panel.attack_pressed.connect(_on_action_panel_attack_pressed)
+	action_panel.attack_pressed.connect(_on_action_panel_attack_pressed)
 #	action_panel.defend_pressed.connect(_on_action_panel_defend_pressed)
 #	action_panel.skill_pressed.connect(_on_action_panel_skill_pressed)
 #	action_panel.item_pressed.connect(_on_action_panel_item_pressed)
 	action_panel.hide()
 	create_battler_sprite()
 
-	battle_manager.start_battle()
+	battle_manager.start()
 
 func create_battler_sprite() -> void:
 	for actor in battle_manager.actors:
@@ -53,10 +53,11 @@ func show_action_ui(should_show: bool) -> void:
 func update_battle_info(text: String) -> void:
 	if info_label:
 		info_label.text += "\n" + text
-	
-func _on_turn_changed(character: Character) -> void:
-	show_action_ui(battle_manager.is_player_turn)
-	update_battle_info("{0} 的回合".format([character.character_name]))
+
+## 当玩家输入
+func _on_player_inputed() -> void:
+	show_action_ui(true)
+	#update_battle_info("{0} 的回合".format([character.character_name]))
 
 func _on_battle_ended(_is_victory: bool) -> void:
 	show_action_ui(false)
@@ -65,16 +66,17 @@ func _on_battle_info_logged(text: String) -> void:
 	update_battle_info(text)
 
 # UI信号处理函数
-#func _on_action_panel_attack_pressed() -> void:
-#	if battle_manager.is_player_turn:
-#		# 选择第一个存活的敌人作为目标
-#		var valid_targets = battle_manager.get_valid_enemy_targets()
-#		if !valid_targets.is_empty():
-#			var target = valid_targets[0] # 这里简化为直接选择第一个敌人
-#			battle_manager.player_select_action(CharacterCombatComponent.ActionType.ATTACK, target)
-#		else:
-#			update_battle_info("没有可攻击的目标！")
-#
+func _on_action_panel_attack_pressed() -> void:
+	battle_manager.action_end()
+	#if battle_manager.is_player_turn:
+		## 选择第一个存活的敌人作为目标
+		#var valid_targets = battle_manager.get_valid_enemy_targets()
+		#if !valid_targets.is_empty():
+			#var target = valid_targets[0] # 这里简化为直接选择第一个敌人
+			#battle_manager.player_select_action(CharacterCombatComponent.ActionType.ATTACK, target)
+		#else:
+			#update_battle_info("没有可攻击的目标！")
+
 #func _on_action_panel_defend_pressed() -> void:
 #	if battle_manager.is_player_turn:
 #		battle_manager.player_select_action(CharacterCombatComponent.ActionType.DEFEND)

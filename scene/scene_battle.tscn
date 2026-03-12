@@ -4,10 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dixjqcte3h00x" path="res://scene/ui/battle/action_menu.tscn" id="2_sm5yp"]
 [ext_resource type="PackedScene" uid="uid://dytp20hph55tl" path="res://scene/ui/battle/skill_select_menu.tscn" id="3_2u2e4"]
 [ext_resource type="PackedScene" uid="uid://b3kx6r5a7lfil" path="res://scene/ui/battle/target_selection_menu.tscn" id="4_yc3be"]
-[ext_resource type="Script" uid="uid://cro38v54dnjw0" path="res://scr/core/battle_hsm/atb/state_machines.gd" id="7_4gpmn"]
-[ext_resource type="Script" uid="uid://dg5rwnujqp1s2" path="res://scr/core/battle_hsm/atb/start_state.gd" id="8_6fp7q"]
-[ext_resource type="Script" uid="uid://c6rc26foxj4xa" path="res://scr/core/BattleManager.gd" id="8_dvioq"]
-[ext_resource type="Script" uid="uid://cyakbenlqokw5" path="res://scr/core/battle_state_manager.gd" id="9_de817"]
+[ext_resource type="PackedScene" uid="uid://dqnddv5lriw77" path="res://component/battle_system/BattleManager.tscn" id="5_x32la"]
 
 [node name="BattleScene" type="Node2D" unique_id=765071337]
 script = ExtResource("1_bchmh")
@@ -16,7 +13,9 @@ script = ExtResource("1_bchmh")
 layer = 128
 
 [node name="ActionMenu" parent="BattleUI" unique_id=1111191140 instance=ExtResource("2_sm5yp")]
+offset_left = 528.0
 offset_top = 576.0
+offset_right = -3.0
 offset_bottom = 576.0
 
 [node name="SkillSelectMenu" parent="BattleUI" unique_id=1783574880 instance=ExtResource("3_2u2e4")]
@@ -53,21 +52,4 @@ position = Vector2(992, 312)
 [node name="EnemyArea" type="Node2D" parent="." unique_id=568370529]
 position = Vector2(224, 304)
 
-[node name="BattleManager" type="Node" parent="." unique_id=1706451580]
-script = ExtResource("8_dvioq")
-metadata/_custom_type_script = "uid://c6rc26foxj4xa"
-
-[node name="BattleStateManager" type="Node" parent="BattleManager" unique_id=111005444]
-script = ExtResource("9_de817")
-
-[node name="atb_hsm" type="LimboHSM" parent="BattleManager" unique_id=53492287]
-script = ExtResource("7_4gpmn")
-
-[node name="idle_state" type="LimboState" parent="BattleManager/atb_hsm" unique_id=698152141]
-
-[node name="start_state" type="LimboState" parent="BattleManager/atb_hsm" unique_id=241290878]
-script = ExtResource("8_6fp7q")
-
-[node name="turn_state" type="LimboState" parent="BattleManager/atb_hsm" unique_id=1229681803]
-
-[node name="action_state" type="LimboState" parent="BattleManager/atb_hsm" unique_id=527799628]
+[node name="BattleManager" parent="." unique_id=1369453486 instance=ExtResource("5_x32la")]

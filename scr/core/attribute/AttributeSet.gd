@@ -1,6 +1,6 @@
 # D:/Project/挂机/脚本/属性系统/AttributeSet.gd
-class_name AttributeSet
 extends Resource
+class_name AttributeSet
 
 ## 属性名常量，避免手写字符串出错
 const AttributeList := [

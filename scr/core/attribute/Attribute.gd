@@ -1,6 +1,6 @@
 # D:/Project/挂机/脚本/属性系统/Attribute.gd
-class_name Attribute
 extends Resource
+class_name Attribute
 
 enum Type {
 	BASE,        ## 基础数值加成
