@@ -17,7 +17,6 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-SkillSysym="*uid://dosiu5c5j2aba"
 PartyManager="*uid://cysakufihcu8a"
 TroopManager="*uid://bbrcoirieuodm"
 

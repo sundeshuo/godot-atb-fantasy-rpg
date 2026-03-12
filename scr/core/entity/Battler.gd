@@ -3,6 +3,7 @@ class_name Battler
 
 ## 战斗者
 
+
 enum Forces{ FRIEND, HOSTILE }
 var forces: Forces = Forces.FRIEND
 ## 常规属性
@@ -116,6 +117,20 @@ func is_actor() -> bool:
 ## 是否是敌人
 func is_enemy() -> bool:
 	return forces == Forces.HOSTILE
+
+## 友方
+func friends_battlers() -> Array[Battler]:
+	if is_actor():
+		return PartyManager.battle_members()
+	else:
+		return TroopManager.battle_members()
+
+## 敌方
+func opponents_battlers() -> Array[Battler]:
+	if is_actor():
+		return TroopManager.battle_members()
+	else:
+		return PartyManager.battle_members()
 
 ## 获取属性基础值
 func get_attribute_base_value(attribute_name: StringName) -> float:

@@ -8,6 +8,8 @@ var _items: Array = []
 var _equipments: Array = []
 var _gold: int = 0
 
+var index: int = 0
+
 func _init() -> void:
 	_init_actors()
 	

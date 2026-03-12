@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dqnddv5lriw77"]
+
+[ext_resource type="Script" uid="uid://c6rc26foxj4xa" path="res://component/battle_system/BattleManager.gd" id="1_wa178"]
+[ext_resource type="Script" uid="uid://cro38v54dnjw0" path="res://component/battle_system/atb/state_machines.gd" id="2_17ouj"]
+[ext_resource type="Script" uid="uid://dg5rwnujqp1s2" path="res://component/battle_system/atb/start_state.gd" id="3_l52py"]
+[ext_resource type="Script" uid="uid://c6rys2ss7mmtr" path="res://component/battle_system/atb/turn_state.gd" id="4_17ouj"]
+[ext_resource type="Script" uid="uid://fmmyqyq0rkw6" path="res://component/battle_system/atb/action_state.gd" id="5_l52py"]
+
+[node name="BattleManager" type="Node" unique_id=1369453486]
+script = ExtResource("1_wa178")
+
+[node name="atb_hsm" type="LimboHSM" parent="." unique_id=338545324]
+script = ExtResource("2_17ouj")
+
+[node name="idle_state" type="LimboState" parent="atb_hsm" unique_id=383763995]
+
+[node name="start_state" type="LimboState" parent="atb_hsm" unique_id=1428252172]
+script = ExtResource("3_l52py")
+
+[node name="turn_state" type="LimboState" parent="atb_hsm" unique_id=369158527]
+script = ExtResource("4_17ouj")
+
+[node name="action_state" type="LimboState" parent="atb_hsm" unique_id=685765823]
+script = ExtResource("5_l52py")
