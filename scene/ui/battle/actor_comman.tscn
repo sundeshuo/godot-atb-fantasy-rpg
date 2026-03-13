@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dixjqcte3h00x"]
 
-[ext_resource type="Script" uid="uid://54tdjixqjjp7" path="res://scene/ui/battle/action_menu.gd" id="1_dycfd"]
+[ext_resource type="Script" uid="uid://54tdjixqjjp7" path="res://scene/ui/battle/actor_comman.gd" id="1_dycfd"]
 
-[node name="ActionMenu" type="Panel" unique_id=1111191140]
+[node name="ActorComman" type="Panel" unique_id=1111191140]
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.2

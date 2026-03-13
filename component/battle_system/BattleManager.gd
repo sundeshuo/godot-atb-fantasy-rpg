@@ -1,8 +1,6 @@
 extends Node
 class_name BattleManager
 
-#const DAMAGE_NUMBER_SCENE : PackedScene = preload("res://scene/ui/damage_number.tscn")
-
 @onready var hsm: LimboHSM = $atb_hsm
 
 # 战斗参与者
@@ -58,7 +56,7 @@ func battle_init() -> void:
 func start_turn() -> void:
 	if action_queue.is_empty():
 		_build_action_queue()
-		
+
 	current_battler = action_queue.pop_front()
 	hsm.dispatch(&"turn_to_action")
 
@@ -73,22 +71,15 @@ func start_action() -> void:
 	current_battler.compute_action_value()
 	
 	_log_battle_info("[color=yellow][战斗系统][/color] {0}行动开始".format([current_battler.nickname]))
+	
 	if current_battler.is_enemy():
 		execute_enemy_ai()
 	else:
-		player_inputed.emit()
+		player_inputed.emit({"skill": true})
 	
 	# 检查战斗是否结束
 	if check_battle_end_condition():
 		return # 战斗已结束
-	
-	
-	
-	# TODO 手动等待
-	await get_tree().create_timer(1.0).timeout
-		
-	
-		
 
 func action_end() -> void:
 	hsm.dispatch(&"action_to_turn")
@@ -120,7 +111,7 @@ func _build_action_queue() -> void:
 			action_queue.append(battler)
 		
 		queue_info += battler.nickname + " - " + str(battler.action_value)
-	
+	print(queue_info)
 	_log_battle_info("[color=yellow][战斗系统][/color] ATB队列: [color=green][b]{0}[/b][/color]".format([queue_info]))
 	
 
@@ -135,6 +126,22 @@ func alive_member() -> Array[Battler]:
 			member.append(battler)
 	return member
 
+# 执行攻击
+func execute_attack() -> void:
+	print("执行攻击")
+	await get_tree().create_timer(1.0).timeout
+	hsm.dispatch(&"action_to_turn")
+
+# 执行防御
+func execute_defend() -> void:
+	print("执行防御")
+	await get_tree().create_timer(1.0).timeout
+	hsm.dispatch(&"action_to_turn")
+
+# 执行技能
+func execute_skill() -> void:
+	pass
+
 # 执行敌人AI
 func execute_enemy_ai() -> void:
 	# 简单的AI逻辑：总是攻击第一个存活的玩家角色
@@ -148,7 +155,8 @@ func execute_enemy_ai() -> void:
 #		current_battler.execute_action(CharacterCombatComponent.ActionType.ATTACK, target)
 	else:
 		_log_battle_info("[color=red][错误][/color] 敌人找不到可攻击的目标")
-	
+	print("怪物攻击")
+	await get_tree().create_timer(1.0).timeout
 	hsm.dispatch(&"action_to_turn")
 
 
@@ -257,8 +265,9 @@ func add_enemy(enemy: Battler) -> void:
 
 ## 战斗日志
 func _log_battle_info(text: String) -> void:
-	print_rich(text)
-	battle_info_logged.emit(text)
+	pass
+	#print_rich(text)
+	#battle_info_logged.emit(text)
 #
 ##region 视觉反馈
 ## 状态效果应用视觉反馈

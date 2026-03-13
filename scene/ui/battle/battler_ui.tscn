@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b4dek0jigeb4k"]
+
+[ext_resource type="PackedScene" uid="uid://dixjqcte3h00x" path="res://scene/ui/battle/actor_comman.tscn" id="1_6ljhi"]
+[ext_resource type="Script" uid="uid://krpjnndjmihf" path="res://scene/ui/battle/battler_ui.gd" id="1_m18ag"]
+[ext_resource type="PackedScene" uid="uid://dytp20hph55tl" path="res://scene/ui/battle/skill_select_menu.tscn" id="2_700se"]
+[ext_resource type="PackedScene" uid="uid://b3kx6r5a7lfil" path="res://scene/ui/battle/target_selection_menu.tscn" id="3_fkwwt"]
+
+[node name="battler_ui" type="CanvasLayer" unique_id=108256411]
+script = ExtResource("1_m18ag")
+
+[node name="ActorComman" parent="." unique_id=1111191140 instance=ExtResource("1_6ljhi")]
+offset_left = 520.0
+offset_top = 664.0
+offset_right = -11.0
+offset_bottom = 569.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="SkillSelectMenu" parent="." unique_id=1783574880 instance=ExtResource("2_700se")]
+
+[node name="TargetSelectionMenu" parent="." unique_id=1274855497 instance=ExtResource("3_fkwwt")]
+
+[node name="InfoLabel" type="RichTextLabel" parent="." unique_id=1305490777]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -189.0
+offset_right = 505.0
+grow_vertical = 0
+bbcode_enabled = true

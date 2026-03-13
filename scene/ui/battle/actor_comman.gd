@@ -21,6 +21,21 @@ func _ready():
 	skill_button.pressed.connect(_on_skill_button_pressed)
 	item_button.pressed.connect(_on_item_button_pressed)
 
+# 打开
+func open(opts: Dictionary) -> void:
+	if opts.has("skill"):
+		set_skill_button_enabled(true)
+	else:
+		set_skill_button_enabled(false)
+		
+	if opts.has("item"):
+		set_item_button_enabled(true)
+	else:
+		set_item_button_enabled(false)
+
+	show()
+
+
 # 设置技能按钮是否可用
 func set_skill_button_enabled(enabled: bool) -> void:
 	skill_button.disabled = !enabled
@@ -35,13 +50,19 @@ func setup_default_focus() -> void:
 
 # 信号处理函数
 func _on_attack_button_pressed() -> void:
+	hide()
 	attack_pressed.emit()
 
 func _on_defend_button_pressed() -> void:
+	hide()
 	defend_pressed.emit()
+	
 
 func _on_skill_button_pressed() -> void:
+	hide()
 	skill_pressed.emit()
+	
 
 func _on_item_button_pressed() -> void:
+	hide()
 	item_pressed.emit()

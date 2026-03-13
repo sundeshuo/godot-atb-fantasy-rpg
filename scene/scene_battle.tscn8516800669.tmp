@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bvnf2raqi3v41"]
+
+[ext_resource type="Script" uid="uid://dw6ywbh14o0s0" path="res://scene/scene_battle.gd" id="1_bchmh"]
+[ext_resource type="PackedScene" uid="uid://b4dek0jigeb4k" path="res://scene/ui/battle/battler_ui.tscn" id="2_7ehv8"]
+[ext_resource type="PackedScene" uid="uid://dqnddv5lriw77" path="res://component/battle_system/BattleManager.tscn" id="5_x32la"]
+
+[node name="BattleScene" type="Node2D" unique_id=765071337]
+script = ExtResource("1_bchmh")
+
+[node name="battler_ui" parent="." unique_id=108256411 instance=ExtResource("2_7ehv8")]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1563098515]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.12549, 0.12549, 0.12549, 1)
+
+[node name="BattleAreaRect" type="ColorRect" parent="." unique_id=393336474]
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 1102.0
+offset_bottom = 450.0
+color = Color(0.14902, 0.137255, 0.188235, 1)
+
+[node name="PlayerArea" type="Node2D" parent="." unique_id=139519898]
+position = Vector2(992, 312)
+
+[node name="EnemyArea" type="Node2D" parent="." unique_id=568370529]
+position = Vector2(224, 304)
+
+[node name="BattleManager" parent="." unique_id=1369453486 instance=ExtResource("5_x32la")]

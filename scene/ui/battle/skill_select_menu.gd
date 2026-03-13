@@ -12,7 +12,7 @@ signal skill_selection_cancelled
 @onready var cancel_button: Button = %CancelButton
 
 ## 数据存储
-var current_character_skills: Array[SkillData] = []
+var current_battler_skills: Array[SkillData] = []
 var selected_skill_index: int = -1
 
 func _ready() -> void:
@@ -34,21 +34,21 @@ func _ready() -> void:
 	use_button.disabled = true
 
 ## 显示技能菜单
-func show_menu(character_skills: Array[SkillData], caster_mp: int) -> void:
-	self.current_character_skills = character_skills
+func show_menu(battler: Battler) -> void:
+	current_battler_skills = battler.get_skills()
 	skill_list.clear()
 	skill_description.text = "选择一个技能查看描述..."
 	selected_skill_index = -1
 	use_button.disabled = true
 
-	for i in range(character_skills.size()):
-		var skill: SkillData = character_skills[i]
+	for i in range(current_battler_skills.size()):
+		var skill: SkillData = current_battler_skills[i]
 		if skill:
 			var item_text = skill.skill_name + " (MP: " + str(skill.mp_cost) + ")"
 			skill_list.add_item(item_text)
 			
 			# 根据MP是否足够，设置项目是否可用
-			if caster_mp < skill.mp_cost:
+			if battler.mp < skill.mp_cost:
 				skill_list.set_item_disabled(i, true)
 				skill_list.set_item_custom_fg_color(i, Color(0.5, 0.5, 0.5)) # 灰色表示不可用
 	
@@ -58,9 +58,9 @@ func show_menu(character_skills: Array[SkillData], caster_mp: int) -> void:
 
 ## 当选择了技能项
 func _on_skill_item_selected(index: int) -> void:
-	if index >= 0 and index < current_character_skills.size():
+	if index >= 0 and index < current_battler_skills.size():
 		selected_skill_index = index
-		var skill: SkillData = current_character_skills[index]
+		var skill: SkillData = current_battler_skills[index]
 		if skill:
 			skill_description.text = skill.description
 			use_button.disabled = skill_list.is_item_disabled(index)
@@ -73,8 +73,8 @@ func _on_skill_item_activated(index: int) -> void:
 
 ## 当点击使用按钮
 func _on_use_button_pressed() -> void:
-	if selected_skill_index >= 0 and selected_skill_index < current_character_skills.size():
-		var skill: SkillData = current_character_skills[selected_skill_index]
+	if selected_skill_index >= 0 and selected_skill_index < current_battler_skills.size():
+		var skill: SkillData = current_battler_skills[selected_skill_index]
 		if skill and !skill_list.is_item_disabled(selected_skill_index):
 			skill_selected.emit(skill)
 			hide()

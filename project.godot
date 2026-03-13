@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 PartyManager="*uid://cysakufihcu8a"
 TroopManager="*uid://bbrcoirieuodm"
+ActionManager="*uid://cfdbrnxaw76ae"
 
 [display]
 
@@ -32,5 +33,6 @@ window/stretch/mode="canvas_items"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"

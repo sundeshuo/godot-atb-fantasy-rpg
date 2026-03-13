@@ -1,38 +1,13 @@
 [gd_scene format=3 uid="uid://bvnf2raqi3v41"]
 
 [ext_resource type="Script" uid="uid://dw6ywbh14o0s0" path="res://scene/scene_battle.gd" id="1_bchmh"]
-[ext_resource type="PackedScene" uid="uid://dixjqcte3h00x" path="res://scene/ui/battle/action_menu.tscn" id="2_sm5yp"]
-[ext_resource type="PackedScene" uid="uid://dytp20hph55tl" path="res://scene/ui/battle/skill_select_menu.tscn" id="3_2u2e4"]
-[ext_resource type="PackedScene" uid="uid://b3kx6r5a7lfil" path="res://scene/ui/battle/target_selection_menu.tscn" id="4_yc3be"]
+[ext_resource type="PackedScene" uid="uid://b4dek0jigeb4k" path="res://scene/ui/battle/battler_ui.tscn" id="2_7ehv8"]
 [ext_resource type="PackedScene" uid="uid://dqnddv5lriw77" path="res://component/battle_system/BattleManager.tscn" id="5_x32la"]
 
 [node name="BattleScene" type="Node2D" unique_id=765071337]
 script = ExtResource("1_bchmh")
 
-[node name="BattleUI" type="CanvasLayer" parent="." unique_id=1482159896]
-layer = 128
-
-[node name="ActionMenu" parent="BattleUI" unique_id=1111191140 instance=ExtResource("2_sm5yp")]
-offset_left = 528.0
-offset_top = 576.0
-offset_right = -3.0
-offset_bottom = 576.0
-
-[node name="SkillSelectMenu" parent="BattleUI" unique_id=1783574880 instance=ExtResource("3_2u2e4")]
-visible = false
-
-[node name="TargetSelectionMenu" parent="BattleUI" unique_id=1274855497 instance=ExtResource("4_yc3be")]
-visible = false
-
-[node name="InfoLabel" type="RichTextLabel" parent="BattleUI" unique_id=22156111]
-unique_name_in_owner = true
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -189.0
-offset_right = 505.0
-grow_vertical = 0
-bbcode_enabled = true
+[node name="battler_ui" parent="." unique_id=108256411 instance=ExtResource("2_7ehv8")]
 
 [node name="Background" type="ColorRect" parent="." unique_id=1563098515]
 offset_right = 1152.0

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://w6mq5we157gr" path="res://scr/core/attribute/AttributeModifier.gd" id="1_hp3o1"]
 [ext_resource type="Script" uid="uid://cqhfo28dektog" path="res://scr/resource/battler_data.gd" id="2_oc2ws"]
+[ext_resource type="Resource" uid="uid://bra85c6w585gr" path="res://data/skill/fireball.tres" id="3_oc2ws"]
 [ext_resource type="Script" uid="uid://rqxtm33t8dd6" path="res://scr/resource/skill_data.gd" id="3_swfpb"]
 
 [sub_resource type="Resource" id="Resource_hp3o1"]
@@ -13,5 +14,6 @@ metadata/_custom_type_script = "uid://w6mq5we157gr"
 [resource]
 script = ExtResource("2_oc2ws")
 nickname = "测试员2号"
+skills = Array[ExtResource("3_swfpb")]([ExtResource("3_oc2ws")])
 traits = Array[ExtResource("1_hp3o1")]([SubResource("Resource_hp3o1")])
 metadata/_custom_type_script = "uid://cqhfo28dektog"

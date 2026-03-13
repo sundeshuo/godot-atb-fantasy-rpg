@@ -21,8 +21,10 @@ func request_execute(action_context: ActionContext) -> Dictionary:
 	
 	# 2. 消耗资源 (MP, 物品等)
 	_consume_skill_resources(user, skill)
-	var result = await _process_skill_effects_async(user, target, skill)
+	
 	# 3. 异步执行技能效果处理
+	var result = await _process_skill_effects_async(user, target, skill)
+	
 	
 	return {}
 
@@ -86,6 +88,15 @@ func _process_skill_effects_async(user: Battler, target: Battler, skill: SkillDa
 	
 	# 通过技能目标类型，确定技能实际生效的目标
 	var actual_execution_targets: Array[Battler] = _determine_execution_targets(user, target, skill)
+	
+	for battler in actual_execution_targets:
+		if not is_instance_valid(battler):
+			continue # 跳过无效目标
+		
+		# 处理技能的每个效果
+		for effect in skill.effects:
+			# 应用单个效果
+			var effect_result = await _apply_single_effect(user, battler, effect)
 
 ## 确定实际目标
 func _determine_execution_targets(user: Battler, target: Battler, skill: SkillData) -> Array[Battler]:
@@ -129,3 +140,8 @@ func _make_random_target(target: Battler, amount: int = 4) -> Array[Battler]:
 	for i in range(amount):
 		targets.append(container.pick_random())
 	return targets
+
+## 应用单个效果
+func _apply_single_effect(user: Battler, target: Battler, effect: SkillEffectData) -> void:
+	# 处理效果
+	var result = await effect.process_effect(user, target)
